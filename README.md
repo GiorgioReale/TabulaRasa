@@ -1,53 +1,129 @@
-# TabulaRasa: A CSS Reset Stylesheet
+# TabulaRasa — Modern CSS Reset
 
-TabulaRasa is a CSS reset stylesheet designed to provide a consistent starting point for your web projects by removing default styling and ensuring cross-browser compatibility. This allows you to take control of your design and apply your desired styles without any unwanted surprises.
+TabulaRasa is an aggressive, modern CSS reset designed for **2026+ web development**.
 
-## Details
+It removes browser inconsistencies and provides a clean, predictable baseline so you can build your UI without fighting default styles.
 
-TabulaRasa tackles several aspects of CSS resetting, including:
+No opinions. No components. Just a solid foundation.
 
-- Box-sizing: By setting `box-sizing: border-box` on all elements, TabulaRasa ensures that the dimensions of an element include padding and border, making it easier to control the layout.
-- Typography: The reset stylesheet normalizes font sizes, line heights, and font weights for headings and other text elements. It also removes default margins and paddings.
-- Lists: TabulaRasa removes list styles, such as bullets and numbers, and sets default margins and paddings to zero.
-- Forms: The reset addresses form elements like buttons, inputs, and textareas by removing default appearances, borders, and background colors. It also sets consistent font and text styles for form elements.
-- Table elements: TabulaRasa ensures a consistent appearance for tables by collapsing borders, setting default border colors, and removing default padding and margins.
+---
 
-In addition to these resets, TabulaRasa also includes a few accessibility improvements, such as setting `cursor: pointer` for buttons and ensuring focus styles are visible.
+## Philosophy
 
+- **Aggressive reset** → eliminate as much browser styling as possible  
+- **Modern-first** → targets evergreen browsers (no legacy hacks)  
+- **Low specificity** → uses `:where()` to stay easily overridable  
+- **Design-system ready** → built to sit under component libraries  
+- **No magic** → you stay in control  
 
-## How to use TabulaRasa
+---
 
-To use TabulaRasa in your web project, follow these steps:
+## What it does
 
-1. Download the `tabularasa.css` file from this repository.
-2. Add the following line to the `<head>` section of your HTML file:
+### Layout & Box Model
+- Global `box-sizing: border-box`
+- `min-width: 0` to prevent flex/grid overflow issues
+- Removes all default margins
+- Adds `min-height: 100dvh` support
 
-```html
-<link rel="stylesheet" href="path/to/tabularasa.css">
-```
+### Typography
+- Normalizes `line-height`, font inheritance, and weights
+- Removes default heading styles
+- Enables modern text wrapping:
+  - `text-wrap: balance` for headings
+  - `text-wrap: pretty` for content
 
-Make sure to replace `path/to/` with the correct path to the `tabularasa.css` file in your project directory.
+### Forms (aggressive)
+- Resets all controls with:
+  ```css
+  appearance: none;
+  ```
+- Removes default borders, backgrounds, paddings
+- Ensures full font inheritance
+- Normalizes file inputs, search inputs, and selects
+- Restores native behavior for checkbox/radio
 
-3. Add your custom CSS styles after the `tabularasa.css` link in your HTML file, like this:
+### Media
+- Makes media elements responsive by default:
+  - `max-inline-size: 100%`
+  - `block-size: auto`
+- Forces block display for layout consistency
 
+### Tables
+- `border-collapse: collapse`
+- Removes spacing and padding inconsistencies
+- Normalizes alignment
+
+### Accessibility & UX
+- Keeps visible focus via `:focus-visible`
+- Enables pointer cursor on interactive elements
+- Handles `contenteditable` focus
+- Normalizes `hidden` and `template`
+
+### Rendering
+- Font smoothing enabled
+- `text-rendering: optimizeLegibility`
+- `tab-size` normalization
+
+---
+
+## Why TabulaRasa?
+
+Because browser defaults are:
+- inconsistent
+- outdated
+- sometimes just wrong
+
+TabulaRasa gives you a **clean slate** so your design system defines everything — not the browser.
+
+---
+
+## How to use
+
+### 1. Install / copy
+Download `tabularasa.css` or include it in your project.
+
+### 2. Include it first
 ```html
 <link rel="stylesheet" href="path/to/tabularasa.css">
 <link rel="stylesheet" href="path/to/your-styles.css">
 ```
 
-By doing this, your custom styles will override the reset styles provided by TabulaRasa.
+Your styles should always come **after** the reset.
+
+---
 
 ## Browser Support
 
-TabulaRasa has been tested and is compatible with the following browsers and their respective versions:
+Designed for **modern evergreen browsers**.
 
-| Browser                      | Support | Minimum supported version |
-| ---------------------------- | ------- | ------------------------- |
-| Google Chrome                | ✅      | 49+                       |
-| Mozilla Firefox              | ✅      | 45+                       |
-| Microsoft Edge               | ✅      | 12+                       |
-| Apple Safari                 | ✅      | 9.1+                      |
-| Opera                        | ✅      | 36+                       |
-| Microsoft Internet Explorer  | ❌      |                           |
+| Browser         | Support |
+|----------------|--------|
+| Chrome         | ✅      |
+| Firefox        | ✅      |
+| Edge           | ✅      |
+| Safari         | ✅      |
+| IE             | ❌      |
 
-Please note that while TabulaRasa aims to provide a consistent starting point for web projects, there may still be minor differences between browsers due to their specific implementations. It is always recommended to thoroughly test your project on various browsers and devices to ensure a smooth user experience.
+> This reset intentionally **does not support legacy browsers**.
+
+---
+
+## Trade-offs
+
+This is not a “safe” reset.
+
+- You will lose all default styling (especially forms)
+- You must style everything yourself
+- Not suitable for quick prototypes or legacy projects
+
+But if you're building a serious UI system, this is exactly what you want.
+
+---
+
+## TL;DR
+
+If you want control → use TabulaRasa  
+If you want defaults → don’t
+
+---
