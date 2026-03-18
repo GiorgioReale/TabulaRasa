@@ -1,118 +1,104 @@
 *,
-::before,
-::after {
+*::before,
+*::after {
     box-sizing: border-box;
-    border-style: solid;
-    border-width: 0;
+    min-width: 0;
+    border: 0 solid;
+}
+
+* {
+    margin: 0;
 }
 
 html {
-    line-height: 1.15;
-    -moz-text-size-adjust: 100%;
+    line-height: 1.5;
     -webkit-text-size-adjust: 100%;
+    -moz-text-size-adjust: 100%;
     text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
+    tab-size: 4;
+    scroll-behavior: auto;
+}
+
+:root {
+    text-rendering: optimizeLegibility;
+    hanging-punctuation: first last;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
 }
 
-main {
+main,
+details,
+dialog {
     display: block;
 }
 
-p,
-table,
-blockquote,
-address,
-pre,
-iframe,
-form,
-figure,
-dl {
+:where(
+    p,
+    blockquote,
+    address,
+    pre,
+    iframe,
+    form,
+    figure,
+    dl,
+    ul,
+    ol,
+    table,
+    fieldset,
+    hr
+) {
     margin: 0;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-    font-size: inherit;
-    font-variation-settings: inherit;
-    font-weight: inherit;
-    margin: 0;
-}
-
-ul,
-ol {
-    margin: 0;
+:where(ul, ol) {
     padding: 0;
     list-style: none;
 }
 
-dt {
-    font-variation-settings: 'wght' 700;
-    font-weight: 700;
-}
-
-dd {
+:where(dd) {
     margin-left: 0;
 }
 
-hr {
-    box-sizing: content-box;
+:where(fieldset, legend) {
+    padding: 0;
+}
+
+:where(hr) {
     height: 0;
-    overflow: visible;
+    color: inherit;
     border-top-width: 1px;
-    margin: 0;
+    overflow: visible;
     clear: both;
-    color: inherit;
 }
 
-pre {
-    font-family: monospace;
-    font-size: inherit;
+:where(h1, h2, h3, h4, h5, h6) {
+    font: inherit;
+    text-wrap: balance;
 }
 
-address {
-    font-style: inherit;
+:where(p, li, figcaption) {
+    text-wrap: pretty;
 }
 
-a {
-    background-color: transparent;
-    text-decoration: none;
-    color: inherit;
-}
-
-abbr[title] {
-    text-decoration: underline dotted;
-}
-
-b,
-strong {
-    font-variation-settings: 'wght' 700;
+:where(b, strong, dt, th) {
     font-weight: 700;
+    font-variation-settings: "wght" 700;
 }
 
-code,
-kbd,
-samp {
-    font-family: monospace;
-    font-size: inherit;
-}
-
-small {
+:where(small) {
     font-size: 80%;
 }
 
-sub,
-sup {
+:where(sub, sup) {
+    position: relative;
     font-size: 75%;
     line-height: 0;
-    position: relative;
     vertical-align: baseline;
 }
 
@@ -124,12 +110,53 @@ sup {
     top: -0.5em;
 }
 
-svg,
+:where(code, kbd, samp, pre) {
+    font: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+:where(address) {
+    font-style: inherit;
+}
+
+a {
+    color: inherit;
+    background-color: transparent;
+    text-decoration: none;
+}
+
+:where(abbr[title]) {
+    text-decoration: underline dotted;
+}
+
+:where(img, picture, svg, video, canvas, audio, iframe, embed, object) {
+    display: block;
+    max-inline-size: 100%;
+}
+
+:where(img, picture, video, canvas, svg) {
+    block-size: auto;
+}
+
 img,
-embed,
-object,
-iframe {
+svg {
     vertical-align: bottom;
+}
+
+:where(table) {
+    border-collapse: collapse;
+    border-color: inherit;
+    inline-size: 100%;
+}
+
+:where(caption) {
+    text-align: left;
+}
+
+:where(td, th) {
+    padding: 0;
+    vertical-align: top;
+    text-align: left;
 }
 
 button,
@@ -139,15 +166,52 @@ select,
 textarea {
     -webkit-appearance: none;
     appearance: none;
-    vertical-align: middle;
-    color: inherit;
     font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
     background: transparent;
+    border-radius: 0;
     padding: 0;
     margin: 0;
-    border-radius: 0;
     text-align: inherit;
     text-transform: inherit;
+    vertical-align: middle;
+}
+
+button,
+select {
+    cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+input:disabled,
+textarea:disabled {
+    cursor: default;
+}
+
+label[for] {
+    cursor: pointer;
+}
+
+textarea {
+    resize: vertical;
+    overflow: auto;
+}
+
+select:disabled {
+    opacity: inherit;
+}
+
+option,
+optgroup {
+    font: inherit;
+    color: inherit;
+    background: inherit;
+}
+
+option {
+    padding: 0;
 }
 
 [type="checkbox"] {
@@ -160,64 +224,19 @@ textarea {
     appearance: radio;
 }
 
-button,
-[type="button"],
-[type="reset"],
-[type="submit"] {
-    cursor: pointer;
+[type="search"] {
+    outline-offset: -2px;
 }
 
-button:disabled,
-[type="button"]:disabled,
-[type="reset"]:disabled,
-[type="submit"]:disabled {
-    cursor: default;
-}
-
-:-moz-focusring {
-    outline: auto;
-}
-
-select {
-    &:disabled {
-        opacity: inherit;
-    }
-}
-
-option {
-    padding: 0;
-}
-
-fieldset {
-    margin: 0;
-    padding: 0;
-    min-width: 0;
-}
-
-legend {
-    padding: 0;
-}
-
-progress {
-    vertical-align: baseline;
-}
-
-textarea {
-    overflow: auto;
+[type="search"]::-webkit-search-decoration,
+[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
 }
 
 [type="number"]::-webkit-inner-spin-button,
 [type="number"]::-webkit-outer-spin-button {
     height: auto;
-}
-
-[type="search"] {
-    outline-offset: -2px;
-}
-
-[type="search"]::-webkit-search-decoration {
-    -webkit-appearance: none;
-    appearance: none;
 }
 
 ::-webkit-file-upload-button {
@@ -226,39 +245,28 @@ textarea {
     font: inherit;
 }
 
-label[for] {
-    cursor: pointer;
+::file-selector-button {
+    font: inherit;
 }
 
-details {
-    display: block;
+:focus-visible {
+    outline: auto;
+}
+
+:-moz-focusring {
+    outline: auto;
+}
+
+[contenteditable="true"]:focus {
+    outline: auto;
 }
 
 summary {
     display: list-item;
+    cursor: pointer;
 }
 
-[contenteditable]:focus {
-    outline: auto;
-}
-
-table {
-    border-color: inherit;
-    border-collapse: collapse;
-}
-
-caption {
-    text-align: left;
-}
-
-td,
-th {
-    vertical-align: top;
-    padding: 0;
-}
-
-th {
-    text-align: left;
-    font-variation-settings: 'wght' 700;
-    font-weight: 700;
+template,
+[hidden] {
+    display: none !important;
 }
